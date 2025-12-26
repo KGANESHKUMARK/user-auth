@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: user-auth
+  servlet:
+    context-path: /user-auth
+  datasource:
+    url: jdbc:postgresql://aws-1-ap-south-1.pooler.supabase.com:6543/postgres
+    username: postgres.vjzdwhnovonbrxhrvlgv
+    password: Userauth@123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+supabase:
+  url: https://vjzdwhnovonbrxhrvlgv.supabase.co
+  service-role-key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqemR3aG5vdm9uYnJ4aHJ2bGd2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NjY0Mzk2NSwiZXhwIjoyMDgyMjE5OTY1fQ.LYC0W-Pmoys-ZFFCfgtKBofEj-dRS3hvjP3PmKrWkpU
+
+logging:
+  level:
+    com.windsurf.auth: DEBUG
+    org.springframework.security: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
