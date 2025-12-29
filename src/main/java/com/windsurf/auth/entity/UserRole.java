@@ -46,7 +46,7 @@ public class UserRole {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class UserRoleId {
-        private String userId;
+        private UUID userId;
         private Integer roleId;
         private UUID projectId;
     }
