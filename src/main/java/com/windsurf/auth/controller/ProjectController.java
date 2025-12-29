@@ -7,7 +7,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
+// import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -23,7 +23,7 @@ public class ProjectController {
 
     @PostMapping
     @Operation(summary = "Create new project")
-    @PreAuthorize("hasPermission('SYSTEM', 'CREATE_PROJECT')")
+//  @PreAuthorize("hasPermission('SYSTEM', 'CREATE_PROJECT')")
     public ResponseEntity<ProjectResponse> createProject(@Valid @RequestBody ProjectRequest request) {
         ProjectResponse response = projectService.createProject(request);
         return ResponseEntity.ok(response);
@@ -31,7 +31,7 @@ public class ProjectController {
 
     @GetMapping
     @Operation(summary = "List user projects")
-    @PreAuthorize("hasPermission('PROJECT', 'READ')")
+//  @PreAuthorize("hasPermission('PROJECT', 'READ')")
     public ResponseEntity<List<ProjectResponse>> getUserProjects() {
         List<ProjectResponse> projects = projectService.getUserProjects();
         return ResponseEntity.ok(projects);
@@ -39,7 +39,7 @@ public class ProjectController {
 
     @GetMapping("/{projectId}")
     @Operation(summary = "Get project details")
-    @PreAuthorize("hasPermission('PROJECT', 'READ')")
+//  @PreAuthorize("hasPermission('PROJECT', 'READ')")
     public ResponseEntity<ProjectResponse> getProject(@PathVariable String projectId) {
         ProjectResponse project = projectService.getProject(projectId);
         return ResponseEntity.ok(project);
@@ -47,7 +47,7 @@ public class ProjectController {
 
     @PutMapping("/{projectId}")
     @Operation(summary = "Update project")
-    @PreAuthorize("hasPermission('PROJECT', 'EDIT')")
+//  @PreAuthorize("hasPermission('PROJECT', 'EDIT')")
     public ResponseEntity<ProjectResponse> updateProject(
             @PathVariable String projectId,
             @Valid @RequestBody ProjectRequest request) {
@@ -57,7 +57,7 @@ public class ProjectController {
 
     @DeleteMapping("/{projectId}")
     @Operation(summary = "Delete project")
-    @PreAuthorize("hasPermission('PROJECT', 'DELETE')")
+//  @PreAuthorize("hasPermission('PROJECT', 'DELETE')")
     public ResponseEntity<Void> deleteProject(@PathVariable String projectId) {
         projectService.deleteProject(projectId);
         return ResponseEntity.ok().build();

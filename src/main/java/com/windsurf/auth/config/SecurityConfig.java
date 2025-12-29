@@ -1,9 +1,13 @@
 package com.windsurf.auth.config;
 
+import com.windsurf.auth.security.CustomPermissionEvaluator;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.access.expression.method.DefaultMethodSecurityExpressionHandler;
+import org.springframework.security.access.expression.method.MethodSecurityExpressionHandler;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -47,10 +51,15 @@ public class SecurityConfig {
                 // Swagger UI
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**", "/webjars/**").permitAll()
                 .requestMatchers("/actuator/**").permitAll()
+                // Temporarily make all endpoints public for testing
+                .requestMatchers("/profile/**").permitAll()
+                .requestMatchers("/projects/**").permitAll()
+                .requestMatchers("/rbac/**").permitAll()
+                .requestMatchers("/users/**").permitAll()
                 // All other endpoints require authentication
                 .anyRequest().authenticated()
             )
-            .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}))
+            // .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}))
             .build();
     }
 

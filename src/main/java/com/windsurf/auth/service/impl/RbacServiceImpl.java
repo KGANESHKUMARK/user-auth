@@ -34,7 +34,7 @@ public class RbacServiceImpl implements RbacService {
                 .orElseThrow(() -> new IllegalArgumentException("Role not found"));
 
         // Create or update UserRole
-        UserRoleId userRoleId = new UserRoleId(request.getUserId(), role.getId(), UUID.fromString(request.getProjectId()));
+        UserRoleId userRoleId = new UserRoleId(UUID.fromString(request.getUserId()), role.getId(), UUID.fromString(request.getProjectId()));
         UserRole userRole = UserRole.builder()
                 .id(userRoleId)
                 .role(role)
@@ -57,7 +57,7 @@ public class RbacServiceImpl implements RbacService {
 
     @Override
     public void removeRole(String userId, String projectId, String roleId) {
-        UserRoleId userRoleId = new UserRoleId(userId, Integer.valueOf(roleId), UUID.fromString(projectId));
+        UserRoleId userRoleId = new UserRoleId(UUID.fromString(userId), Integer.valueOf(roleId), UUID.fromString(projectId));
         if (!userRoleRepository.existsById(userRoleId)) {
             throw new IllegalArgumentException("UserRole assignment not found");
         }
@@ -67,7 +67,7 @@ public class RbacServiceImpl implements RbacService {
 
     @Override
     public List<String> getUserPermissions(String userId, String projectId) {
-        return userRoleRepository.findPermissionsByUserIdAndProjectId(userId, projectId);
+        return userRoleRepository.findPermissionsByUserIdAndProjectId(UUID.fromString(userId), UUID.fromString(projectId));
     }
 
     @Override

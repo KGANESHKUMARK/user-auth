@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public interface UserRoleRepository extends JpaRepository<UserRole, UserRoleId> {
@@ -18,7 +19,7 @@ public interface UserRoleRepository extends JpaRepository<UserRole, UserRoleId> 
     void deleteById(UserRoleId id);
 
     @Query("SELECT ur FROM UserRole ur WHERE ur.id.userId = :userId AND ur.id.projectId = :projectId")
-    List<UserRole> findByUserIdAndProjectId(@Param("userId") String userId, @Param("projectId") String projectId);
+    List<UserRole> findByUserIdAndProjectId(@Param("userId") UUID userId, @Param("projectId") UUID projectId);
 
     @Query("SELECT DISTINCT p.action " +
            "FROM Permission p " +
@@ -26,5 +27,5 @@ public interface UserRoleRepository extends JpaRepository<UserRole, UserRoleId> 
            "JOIN Role r ON rp.id.roleId = r.id " +
            "JOIN UserRole ur ON r.id = ur.id.roleId " +
            "WHERE ur.id.userId = :userId AND ur.id.projectId = :projectId")
-    List<String> findPermissionsByUserIdAndProjectId(@Param("userId") String userId, @Param("projectId") String projectId);
+    List<String> findPermissionsByUserIdAndProjectId(@Param("userId") UUID userId, @Param("projectId") UUID projectId);
 }
